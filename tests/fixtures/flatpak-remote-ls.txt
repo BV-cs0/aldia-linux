@@ -1,0 +1,2 @@
+org.mozilla.firefox	133.0	stable	flathub
+org.freedesktop.Platform.GL.default	24.3.0	24.08	flathub

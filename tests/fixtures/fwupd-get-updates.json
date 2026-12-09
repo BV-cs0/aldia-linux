@@ -1,0 +1,13 @@
+{
+  "Devices" : [
+    {
+      "Name" : "UEFI dbx",
+      "DeviceId" : "362301da643102b9f38477387e2193e57abaa590",
+      "Vendor" : "Microsoft",
+      "Version" : "371",
+      "Releases" : [
+        { "Version" : "377", "Summary" : "UEFI Secure Boot Forbidden Signature Database" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<?xml version='1.0'?>
+<stream>
+<message type="info">Loading repository data...</message>
+<message type="info">Reading installed packages...</message>
+<update-status version="0.6">
+<update-list>
+<update kind="package" name="openssl-3" edition="3.1.4-150600.5.15.1" arch="x86_64" edition-old="3.1.4-150600.5.12.1">
+<summary>Secure Sockets and Transport Layer Security</summary>
+<source url="https://download.opensuse.org/update/leap/15.6/sle" alias="repo-sle-update"/>
+</update>
+<update kind="package" name="vim" edition="9.1.0836-150500.20.15.1" arch="x86_64" edition-old="9.1.0330-150500.20.12.1">
+<summary>Vi IMproved</summary>
+<source url="https://download.opensuse.org/update/leap/15.6/sle" alias="repo-sle-update"/>
+</update>
+</update-list>
+</update-status>
+</stream>

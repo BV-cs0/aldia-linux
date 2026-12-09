@@ -1,0 +1,6 @@
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=612,fd=13))
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1001,fd=3))
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1001,fd=4))
+tcp   LISTEN 0      50                  *:445              *:*    users:(("smbd",pid=1200,fd=30))
+tcp   LISTEN 0      128         127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=900,fd=7))
+tcp   LISTEN 0      128             [::1]:5432          [::]:*    users:(("postgres",pid=950,fd=6))

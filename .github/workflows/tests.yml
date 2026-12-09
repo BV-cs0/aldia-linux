@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - name: Prueba en el Ubuntu del runner
+        run: |
+          pip install .
+          aldia --version
+          aldia revisar
+          aldia actualizar --simular
+          aldia salud
+          aldia config
+      - name: Prueba como root, con el temporizador de systemd
+        run: |
+          ALDIA="$(command -v aldia)"
+          sudo "$ALDIA" revisar
+          sudo "$ALDIA" instalar
+          systemd-analyze verify /etc/systemd/system/aldia.service /etc/systemd/system/aldia.timer
+          systemctl is-enabled aldia.timer
+          systemctl list-timers aldia.timer --no-pager
+          sudo aldia config
+          sudo aldia desinstalar --todo
+          test ! -e /opt/aldia && test ! -e /etc/systemd/system/aldia.timer && test ! -e /usr/local/bin/aldia

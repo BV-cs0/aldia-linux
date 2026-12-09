@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aldia-linux"
+version = "0.1.0"
+description = "Mantiene Linux al día: apt, dnf, pacman, zypper, Flatpak, Snap y firmware, con avisos de seguridad"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bryan Valenzuela" }]
+keywords = ["linux", "updates", "apt", "dnf", "pacman", "zypper", "flatpak", "snap", "fwupd", "security", "cve"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: System :: Systems Administration",
+    "Topic :: System :: Software Distribution",
+    "Topic :: Security",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: System Administrators",
+    "Natural Language :: Spanish",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/BV-cs0/aldia-linux"
+Source = "https://github.com/BV-cs0/aldia-linux"
+Issues = "https://github.com/BV-cs0/aldia-linux/issues"
+
+[project.scripts]
+aldia = "aldia_linux.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

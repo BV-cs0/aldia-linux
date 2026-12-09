@@ -1,0 +1,15 @@
+<?xml version='1.0'?>
+<stream>
+<message type="info">Loading repository data...</message>
+<update-status version="0.6">
+<update-list>
+<update name="openSUSE-SLE-15.6-2024-4251" edition="1" arch="noarch" status="needed" category="security" severity="important" pkgmanager="false" restart="false" interactive="false" kind="patch">
+<summary>Security update for openssl-3</summary>
+<issue-list>
+<issue type="bugzilla" id="1231741"/>
+<issue type="cve" id="CVE-2024-9143"/>
+</issue-list>
+</update>
+</update-list>
+</update-status>
+</stream>

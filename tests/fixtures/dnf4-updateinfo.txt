@@ -1,0 +1,3 @@
+CVE-2024-50264 Important/Sec.  kernel-6.11.10-300.fc41.x86_64
+CVE-2024-9143  Moderate/Sec.   openssl-1:3.2.2-9.fc41.x86_64
+CVE-2024-9143  Moderate/Sec.   openssl-libs-1:3.2.2-9.fc41.x86_64
