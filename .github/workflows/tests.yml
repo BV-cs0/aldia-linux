@@ -40,6 +40,9 @@ jobs:
       - name: Prueba como root, con el temporizador de systemd
         run: |
           ALDIA="$(command -v aldia)"
+          # En el runner, /opt es modificable por su usuario: Al Día se negaría a instalarse ahí.
+          ls -ld /opt
+          sudo chown root:root /opt && sudo chmod 755 /opt
           sudo "$ALDIA" revisar
           sudo "$ALDIA" instalar
           systemd-analyze verify /etc/systemd/system/aldia.service /etc/systemd/system/aldia.timer

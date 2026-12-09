@@ -118,6 +118,12 @@ def instalar(ctx: Contexto, config: dict) -> int:
                   f"{INTERPRETE_SISTEMA}). Instálalo con el gestor de paquetes del sistema.")
         return 2
     avisos: List[str] = []
+    carpeta = ctx.rutas.programa.parent
+    problema = problema_de_seguridad_en_ruta(carpeta) if carpeta.exists() else None
+    if problema:
+        ctx.decir(f"No se instala el servicio: {problema}. Solo root debería poder escribir en {carpeta} "
+                  f"(sudo chown root:root {carpeta} && sudo chmod 755 {carpeta}).")
+        return 2
     try:
         lanzador = _copiar_programa(ctx, interprete)
         problema = problema_de_seguridad_en_ruta(lanzador)
