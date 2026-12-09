@@ -147,7 +147,7 @@ Al Día nunca se actualiza solo. Si hay una versión nueva en PyPI, lo avisa una
 
 ## Desarrollo
 
-Pruebas: `python -m unittest discover -s tests`. Simulan la salida de cada gestor y nunca ejecutan programas reales ni salen a internet. En GitHub Actions se ejecutan en Ubuntu con Python 3.9 y 3.12, y además se prueba `aldia revisar` en el propio Ubuntu del runner.
+Pruebas: `python -m unittest discover -s tests`. Simulan la salida de cada gestor y nunca ejecutan programas reales ni salen a internet. En GitHub Actions se ejecutan con Python 3.9 y 3.12, y además se prueban las órdenes de verdad en el Ubuntu del runner, también como root: `revisar`, `actualizar --simular`, `salud`, `instalar` y `desinstalar`.
 
 Publicar una versión: sube la versión en `pyproject.toml`, `src/aldia_linux/__init__.py` y la insignia de este README, y crea una release en GitHub. El flujo `publish.yml` la publica en PyPI con trusted publishing.
 

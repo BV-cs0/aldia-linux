@@ -8,16 +8,26 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  unitarios:
+    # Python 3.9 ya no está en los runners de Ubuntu: se usan las imágenes oficiales de Python.
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.12"]
+    container: python:${{ matrix.python }}-slim
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - run: python -m unittest discover -s tests -v
+
+  ubuntu:
+    # Tests sin root y órdenes reales en el Ubuntu del runner, también como root.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python }}
+          python-version: "3.12"
       - run: python -m unittest discover -s tests -v
       - name: Prueba en el Ubuntu del runner
         run: |
